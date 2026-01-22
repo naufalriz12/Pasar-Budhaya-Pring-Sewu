@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasar Budhaya Pring Sewu - Profil Desa Modern</title>
+    <link href="./output.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        /* Custom styles for smooth animations */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .fade-in-up.delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .fade-in-up.delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        .fade-in-up.delay-3 {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+                .hero-bg {
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.45),
+                    rgba(0, 0, 0, 0.45)
+                ),
+                url('./images/Gambar Cover 02.JPG');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-glass {
+            background: rgba(109, 174, 179, 0.61);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-text {
+            color: #f3f4f6;
+            /* slate-100 */
+        }
+
+        .nav-text:hover {
+            color: rgba(57, 97, 100, 0.61);
+            /* emerald-400 */
+        }
+
+        .nav-item.active {
+            color: white;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+            /* emerald-400 */
+            font-weight: bold;
+            position: relative;
+        }
+
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: white;
+            /* emerald-400 */
+            animation: underlineGrow 0.3s ease-out;
+        }
+
+        @keyframes underlineGrow {
+            from {
+                transform: scaleX(0);
+            }
+
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        /* Mobile Nav Styles */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(114, 171, 175, 0.527);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .mobile-nav.open {
+            transform: translateX(0);
+        }
+
+        .mobile-nav a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 1rem 0;
+            padding: 0.5rem 2rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-nav a:hover {
+            color: #34d399;
+        }
+
+        .mobile-nav a.active {
+            color: white;
+            font-weight: bold;
+        }
+
+        .mobile-nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50%;
+            height: 2px;
+            background-color: white;
+        }
+
+        .mobile-nav-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            color: white;
+            font-size: 2rem;
+            background: none;
+            border: none;
+        }
+
+        .mobile-menu-btn {
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-menu-btn.open {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+    <!-- Header/Navbar -->
+    <nav class="fixed w-full top-0 z-50 nav-glass transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-leaf text-2xl text-emerald-400"></i>
+                    <span class="text-xl font-bold text-white">Pasar Budhaya Pring Sewu</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#beranda" class="nav-text transition-colors duration-300 nav-item"
+                        data-section="beranda">Beranda</a>
+                    <a href="#tentang" class="nav-text transition-colors duration-300 nav-item"
+                        data-section="tentang">Tentang</a>
+                    <a href="#layanan" class="nav-text transition-colors duration-300 nav-item"
+                        data-section="layanan">Layanan</a>
+                    <a href="#galeri" class="nav-text transition-colors duration-300 nav-item"
+                        data-section="galeri">Galeri</a>
+                    <a href="#kontak" class="nav-text transition-colors duration-300 nav-item"
+                        data-section="kontak">Kontak</a>
+                    <a href="#kontak"
+                        class="bg-gradient-to-r from-emerald-500 to-blue-500 text-white px-6 py-2 rounded-full hover:from-emerald-600 hover:to-blue-600 transform hover:scale-105 transition-all duration-300 shadow-lg">
+                        Hubungi Kami
+                    </a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobileMenuBtn"
+                        class="text-white hover:text-emerald-300 focus:outline-none mobile-menu-btn">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div id="mobileNav" class="mobile-nav">
+        <button id="mobileNavClose" class="mobile-nav-close">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="#beranda" class="nav-item mobile-nav-link" data-section="beranda">Beranda</a>
+        <a href="#tentang" class="nav-item mobile-nav-link" data-section="tentang">Tentang</a>
+        <a href="#layanan" class="nav-item mobile-nav-link" data-section="layanan">Layanan</a>
+        <a href="#galeri" class="nav-item mobile-nav-link" data-section="galeri">Galeri</a>
+        <a href="#kontak" class="nav-item mobile-nav-link" data-section="kontak">Kontak</a>
+        <a href="#kontak"
+            class="mt-4 bg-gradient-to-r from-emerald-500 to-blue-500 text-white px-6 py-3 rounded-full hover:from-emerald-600 hover:to-blue-600 transform hover:scale-105 transition-all duration-300 shadow-lg">
+            Hubungi Kami
+        </a>
+    </div>
+    <section id="beranda" class="hero-bg min-h-screen flex items-center relative text-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="fade-in-up">
+                <h1
+                    class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight drop-shadow-lg mb-6">
+                    Selamat Datang di
+                    <span class="bg-gradient-to-r from-emerald-300 to-blue-400 bg-clip-text text-transparent">
+                        Website Pasar Budhaya Pring Sewu
+                    </span>
+                </h1>
+            </div>
+            <div class="fade-in-up delay-1">
+                <p class="text-lg md:text-xl text-gray-200 max-w-2xl mx-auto mb-8 leading-relaxed">
+                    Mengembangkan Pasar Budaya Pring Sewu sebagai pusat pelestarian budaya lokal, pemberdayaan masyarakat, dan penguatan ekonomi desa berbasis kolaborasi.
+                </p>
+            </div>
+            <div class="fade-in-up delay-2 flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#tentang"
+                    class="bg-white text-blue-600 px-8 py-3 rounded-full font-medium hover:bg-gray-100 transform hover:scale-105 transition-all duration-300 shadow-md">
+                    <i class="fas fa-eye mr-2"></i>
+                    Lihat Profil
+                </a>
+                <a href="#layanan"
+                    class="border-2 border-white text-white px-8 py-3 rounded-full font-medium hover:bg-white hover:text-blue-600 transform hover:scale-105 transition-all duration-300 shadow-md">
+                    <i class="fas fa-arrow-right mr-2"></i>
+                    Pelajari Selengkapnya
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-white text-2xl opacity-70"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="tentang" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Tentang Kami</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-emerald-500 to-blue-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-emerald-100 p-3 rounded-full">
+                            <i class="fas fa-people-group text-2xl text-emerald-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Komunitas yang Kuat</h3>
+                            <p class="text-gray-600">Pasar Budaya Pring Sewu merupakan hasil kolaborasi antara masyarakat Dusun Binangun, pengelola pasar, pelaku UMKM, serta mahasiswa melalui program Pemberdayaan Masyarakat oleh Mahasiswa (PMM) dan Kuliah Kerja Nyata (KKN). Kolaborasi ini membangun solidaritas, gotong royong, dan partisipasi aktif berbagai pihak dalam mengembangkan pasar sebagai ruang ekonomi dan budaya bersama.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-blue-100 p-3 rounded-full">
+                            <i class="fas fa-leaf text-2xl text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Berkelanjutan</h3>
+                            <p class="text-gray-600">Pengembangan Pasar Budaya Pring Sewu dirancang secara berkelanjutan. Setelah pelaksanaan program PMM, kegiatan pasar dilanjutkan dan dikembangkan oleh mahasiswa KKN pada periode berikutnya serta didukung penuh oleh masyarakat dan pengelola setempat. Keberlanjutan ini bertujuan agar Pasar Budaya Pring Sewu tetap berjalan secara mandiri dan konsisten sebagai bagian dari aktivitas sosial dan ekonomi desa.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-yellow-100 p-3 rounded-full">
+                            <i class="fas fa-lightbulb text-2xl text-yellow-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Inovasi Digital</h3>
+                            <p class="text-gray-600">Pemanfaatan teknologi digital dilakukan sebagai upaya mendukung keberlanjutan Pasar Budaya Pring Sewu. Media digital digunakan untuk menyampaikan informasi, mendokumentasikan kegiatan, serta mempromosikan aktivitas pasar agar dapat menjangkau masyarakat yang lebih luas dan mempermudah pengelolaan kegiatan pasar.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-emerald-50 to-blue-50 p-8 rounded-3xl">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Visi Misi Kami</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Menjadi pasar budaya berbasis kearifan lokal yang berkelanjutan sebagai pusat kegiatan ekonomi, sosial, dan pelestarian budaya masyarakat Desa Plintahan.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-4 text-center">
+                        <div class="bg-white p-4 rounded-xl shadow-sm">
+                            <div class="text-2xl font-bold text-emerald-600">500+</div>
+                            <div class="text-sm text-gray-600">Keluarga</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl shadow-sm">
+                            <div class="text-2xl font-bold text-blue-600">25+</div>
+                            <div class="text-sm text-gray-600">UMKM</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="layanan" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Layanan Pasar Budhaya</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Fasilitasi kegiatan pasar budaya sebagai ruang ekonomi, sosial, dan budaya masyarakat Dusun Binangun.
+                </p>
+                <div class="w-24 h-1 bg-gradient-to-r from-emerald-500 to-blue-500 mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div
+                    class="bg-white p-8 rounded-3xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 group">
+                    <div
+                        class="bg-gradient-to-br from-emerald-500 to-emerald-600 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-building text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Layanan Pasar Budhaya</h3>
+                    <p class="text-gray-600 mb-6">
+                        Fasilitasi kegiatan pasar budaya sebagai ruang ekonomi, sosial, dan budaya masyarakat Dusun Binangun.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-emerald-500 mr-2"></i>Informasi Jadwal Pasar
+                        </li>
+                        <li class="flex items-center"><i class="fas fa-check text-emerald-500 mr-2"></i>Fasilitas Lapak UMKM
+                        </li>
+                        <li class="flex items-center"><i class="fas fa-check text-emerald-500 mr-2"></i>Pendampingan Kegiatan Pasar
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div
+                    class="bg-white p-8 rounded-3xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 group">
+                    <div
+                        class="bg-gradient-to-br from-blue-500 to-blue-600 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-store text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">UMKM Lokal</h3>
+                    <p class="text-gray-600 mb-6">
+                        Pemberdayaan pelaku UMKM melalui partisipasi aktif dalam kegiatan Pasar Budaya Pring Sewu.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-blue-500 mr-2"></i>Kuliner Tradisional</li>
+                        <li class="flex items-center"><i class="fas fa-check text-blue-500 mr-2"></i>Produk Lokal Masyarakat</li>
+                        <li class="flex items-center"><i class="fas fa-check text-blue-500 mr-2"></i>Mainan Tradisional Tempo Dulu</li>
+                    </ul>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div
+                    class="bg-white p-8 rounded-3xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 group">
+                    <div
+                        class="bg-gradient-to-br from-yellow-500 to-yellow-600 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-mountain-sun text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Wisata Pasar Tradisional</h3>
+                    <p class="text-gray-600 mb-6">
+                        Pengembangan Pasar Budaya Pring Sewu sebagai destinasi wisata berbasis budaya dan kearifan lokal.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-yellow-500 mr-2"></i>Wisata Alam Dengan Nuansa Tempo Dulu</li>
+                        <li class="flex items-center"><i class="fas fa-check text-yellow-500 mr-2"></i>Wisata dengan Pertunjukan Seni Budaya</li>
+                        <li class="flex items-center"><i class="fas fa-check text-yellow-500 mr-2"></i>Suasana Pasar Tradisional dan Budaya lokal
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div
+                    class="bg-white p-8 rounded-3xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 group">
+                    <div
+                        class="bg-gradient-to-br from-purple-500 to-purple-600 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-laptop text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Digital Marketing</h3>
+                    <p class="text-gray-600 mb-6">
+                        Pemanfaatan media digital untuk promosi dan dokumentasi kegiatan Pasar Budaya Pring Sewu.
+
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-purple-500 mr-2"></i>Poster dan dokumentasi digital</li>
+                        <li class="flex items-center"><i class="fas fa-check text-purple-500 mr-2"></i>Media Sosial </li>
+                        <li class="flex items-center"><i class="fas fa-check text-purple-500 mr-2"></i>Website Informasi Pasar Budhaya</li>
+                    </ul>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div
+                    class="bg-white p-8 rounded-3xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 group">
+                    <div
+                        class="bg-gradient-to-br from-green-500 to-green-600 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-seedling text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Edukasi & Sosial</h3>
+                    <p class="text-gray-600 mb-6">
+                        Kegiatan edukatif dan sosial yang mendukung pembelajaran dan kesejahteraan masyarakat.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Edukasi Kesehatan</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Kegiatan Belajar bersama , Dongeng dan Lomba anak</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Kegiatan Sosial Masyarakat</li>
+                    </ul>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div
+                    class="bg-white p-8 rounded-3xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 group">
+                    <div
+                        class="bg-gradient-to-br from-pink-500 to-pink-600 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-graduation-cap text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Pelestarian & Budhaya</h3>
+                    <p class="text-gray-600 mb-6">
+                        Upaya menjaga dan melestarikan budaya lokal melalui kegiatan rutin Pasar Budaya Pring Sewu.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-pink-500 mr-2"></i>Seni Tradisional
+                        </li>
+                        <li class="flex items-center"><i class="fas fa-check text-pink-500 mr-2"></i>Budhaya Lokal</li>
+                        <li class="flex items-center"><i class="fas fa-check text-pink-500 mr-2"></i>Kolaborasi antar komunitas desa</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="galeri" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Galeri & Dokumentasi</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Momen-momen terbaik dari berbagai kegiatan dan pencapaian di Pasar Budhaya Pring Sewu
+                </p>
+                <div class="w-24 h-1 bg-gradient-to-r from-emerald-500 to-blue-500 mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Gallery Item 1 -->
+<div class="group cursor-pointer">
+    <div class="bg-gradient-to-br from-emerald-400 to-blue-500 rounded-2xl p-1">
+        <div class="bg-white rounded-2xl overflow-hidden">
+            <div class="h-64 overflow-hidden">
+                <img 
+                  src="./images/Suasana.JPG"
+                  alt="Kegiatan Gotong Royong Pasar Budaya Pring Sewu"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+            </div>
+            <div class="p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-2">Kegiatan Gotong Royong Persiapan Pasar</h3>
+                <p class="text-gray-600 text-sm">
+                    Kegiatan gotong royong antara mahasiswa PMM/KKN dan masyarakat dalam membersihkan area pasar serta membangun infrastruktur pendukung akses menju Pasar Budhaya Pring Sewu.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+                <!-- Gallery Item 2 -->
+                <div class="group cursor-pointer">
+                    <div class="bg-gradient-to-br from-blue-400 to-purple-500 rounded-2xl p-1">
+                        <div class="bg-white rounded-2xl overflow-hidden">
+                            <img
+                                src="./images/Suasana1.JPG"
+                                alt="Suasana Kegiatan Pasar Budhaya Pring Sewu"
+                                class="w-full h-full object-cover group-hover:scale105 transition-transform duration-300"
+                                />
+                            
+                            <div class="p-6">
+                                <h3 class="text-lg font-bold text-gray-800 mb-2">Suasana Kegiatan Pasar Budhaya Pring Sewu</h3>
+                                <p class="text-gray-600 text-sm">Aktivitas Pasar Budhaya Pring Sewu yang dihadiri oleh pengunjung sebagai ruang interaksi sosial, ekonomi dan pelestarian budaya masyarakat setempat.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="group cursor-pointer">
+                    <div class="bg-gradient-to-br from-yellow-400 to-orange-500 rounded-2xl p-1">
+                        <div class="bg-white rounded-2xl overflow-hidden">
+                            <img
+                                src="./images/gambar3.jpeg"
+                                alt="Diskusi & Pendamping Program"
+                                class="w-full h-full object-cover group-hover:scale-105 trasition-transform duration-300"
+                                />
+                            
+                            <div class="p-6">
+                                <h3 class="text-lg font-bold text-gray-800 mb-2">Diskusi & Pendamping Program</h3>
+                                <p class="text-gray-600 text-sm">Diskusi anatara dosen pendamping, mahasiswa PMM/KKN, dan masyarakat desa dalam merencanakan serta mengevaluasi pengembangan Pasar Budhaya Pring Sewu secara berkelanjutan. </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4 -->
+                <div class="group cursor-pointer">
+                    <div class="bg-gradient-to-br from-green-400 to-emerald-500 rounded-2xl p-1">
+                        <div class="bg-white rounded-2xl overflow-hidden">
+                            <img
+                                src="./images/Cekkesehatan.JPG"
+                                alt="Kegiatan UMKM dan Lapak Pasar Pring Sewu"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                />
+                            <div class="p-6">
+                                <h3 class="text-lg font-bold text-gray-800 mb-2">Pelayanan Kesehatan Gratis di Pasar Budhaya</h3>
+                                <p class="text-gray-600 text-sm">Mahasiswa Fakultas Kesehatan melaksanakan kegiatan pemeriksaan kesehatan gratis bagi masyarakat dan pengunjung Pasar Budaya Pring Sewu. Pemeriksaan meliputi pengecekan tekanan darah (tensi), kadar gula darah, serta Indeks Massa Tubuh (IMT), disertai dengan edukasi kesehatan sebagai upaya meningkatkan kesadaran masyarakat terhadap pentingnya menjaga kesehatan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 5 -->
+                <div class="group cursor-pointer">
+                    <div class="bg-gradient-to-br from-pink-400 to-red-500 rounded-2xl p-1">
+                        <div class="bg-white rounded-2xl overflow-hidden">
+                            <img
+                                src="./images/gambar1.jpeg"
+                                alt="Pertunjukan Seni Budaya Lokal"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                />
+                            
+                            <div class="p-6">
+                                <h3 class="text-lg font-bold text-gray-800 mb-2">Pertunjukan Seni Budaya Lokal</h3>
+                                <p class="text-gray-600 text-sm">Penampilan seni tari dan budaya lokal sebagai bagian dari rangkaian kegiatan pasar yang bertujuan melestarikan nilai budaya serta memperkenalkan kesenian tradisional kepada masyarakat dan pengunjung. </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 6 -->
+                <div class="group cursor-pointer">
+                    <div class="bg-gradient-to-br from-indigo-400 to-blue-500 rounded-2xl p-1">
+                        <div class="bg-white rounded-2xl overflow-hidden">
+                            <img 
+                                src="./images/gambar2.jpg"
+                                alt="Media Promosi Digital"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                />
+                           
+                            <div class="p-6">
+                                <h3 class="text-lg font-bold text-gray-800 mb-2">Media Promosi Digital</h3>
+                                <p class="text-gray-600 text-sm">Poster digital sebagai media promosi Pasar Budhaya Pring Sewu yang digunakan untuk menyebarluaskan informasi kegiatan melalui media sosial dan platform digital</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="kontak" class="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Hubungi Kami</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Siap melayani dan berkolaborasi untuk kemajuan bersama
+                </p>
+                <div class="w-24 h-1 bg-gradient-to-r from-emerald-500 to-blue-500 mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="space-y-8">
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-emerald-100 p-4 rounded-2xl">
+                            <i class="fas fa-map-marker-alt text-2xl text-emerald-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Alamat</h3>
+                            <p class="text-gray-600">
+                                Dusun Binangun,Desa Plintahan<br>
+                                Kecamatan Pandaan, Kabupaten Pasuruan<br>
+                                Provinsi Jawa Timur
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-blue-100 p-4 rounded-2xl">
+                            <i class="fas fa-phone text-2xl text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Telepon & WhatsApp</h3>
+                            <p class="text-gray-600">
+                                <a href="tel:+6289696307402" class="hover:text-blue-600 transition-colors">+62
+                                    896-9630-7402</a><br>
+                                <a href="https://wa.me/62812345678"
+                                    class="hover:text-blue-600 transition-colors">WhatsApp: +62 896-9630-7402</a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-yellow-100 p-4 rounded-2xl">
+                            <i class="fas fa-envelope text-2xl text-yellow-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Email</h3>
+                            <p class="text-gray-600">
+                                <a href="mailto:info@desadigital.id"
+                                    class="hover:text-yellow-600 transition-colors">info@pasarbudhayapringsewu</a><br>
+                                <a href="mailto:kepala@desadigital.id"
+                                    class="hover:text-yellow-600 transition-colors">kepala@pasarbudhayapringsewu.id</a>
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Map Placeholder -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">
+                            <i class="fas fa-map text-emerald-600 mr-2"></i>
+                            Lokasi Kami
+                        </h3>
+                        <div class="bg-gray-100 rounded-xl overflow-hidden">
+                            <iframe
+                            src="https://www.google.com/maps?q=Pasar+Budaya+Pring+Sewu&hl=id&z=17&output=embed"
+                            width="100%"
+                            height="300"
+                            style="border:0;"
+                            allowfullscreen
+                            loading="lazy">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="bg-white p-8 rounded-3xl shadow-xl">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Kirim Pesan</h3>
+                    <form class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Nama Lengkap</label>
+                                <input type="text"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
+                                    placeholder="Masukkan nama lengkap">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Email</label>
+                                <input type="email"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
+                                    placeholder="nama@email.com">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Subjek</label>
+                            <input type="text"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
+                                placeholder="Subjek pesan">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Pesan</label>
+                            <textarea rows="5"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors resize-none"
+                                placeholder="Tulis pesan Anda di sini..."></textarea>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full bg-gradient-to-r from-emerald-500 to-blue-500 text-white py-4 rounded-xl font-semibold hover:from-emerald-600 hover:to-blue-600 transform hover:scale-105 transition-all duration-300 shadow-lg">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            Kirim Pesan
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-gray-800 to-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Logo & Description -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-leaf text-2xl text-emerald-400"></i>
+                        <span class="text-2xl font-bold">Pasar Budhaya Pring Sewu</span>
+                    </div>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                       Mengembangkan dan menghidupkan kearifan lokal desa melalui Pasar Budaya sebagai ruang pelestarian budaya yang berkelanjutan, inklusif, dan berbasis inovasi.
+                    </p>
+
+                    <!-- Social Media -->
+                    <div class="flex space-x-4">
+                        <a href="#"
+                            class="bg-gray-700 hover:bg-emerald-600 p-3 rounded-full transition-colors duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#"
+                            class="bg-gray-700 hover:bg-blue-500 p-3 rounded-full transition-colors duration-300">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#"
+                            class="bg-gray-700 hover:bg-pink-500 p-3 rounded-full transition-colors duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#"
+                            class="bg-gray-700 hover:bg-green-500 p-3 rounded-full transition-colors duration-300">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#"
+                            class="bg-gray-700 hover:bg-red-500 p-3 rounded-full transition-colors duration-300">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Menu Cepat</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#beranda"
+                                class="text-gray-300 hover:text-emerald-400 transition-colors duration-300">Beranda</a>
+                        </li>
+                        <li><a href="#tentang"
+                                class="text-gray-300 hover:text-emerald-400 transition-colors duration-300">Tentang
+                                Kami</a></li>
+                        <li><a href="#layanan"
+                                class="text-gray-300 hover:text-emerald-400 transition-colors duration-300">Layanan</a>
+                        </li>
+                        <li><a href="#galeri"
+                                class="text-gray-300 hover:text-emerald-400 transition-colors duration-300">Galeri</a>
+                        </li>
+                        <li><a href="#kontak"
+                                class="text-gray-300 hover:text-emerald-400 transition-colors duration-300">Kontak</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Kontak</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt w-5 text-emerald-400 mr-3"></i>
+                            <span class="text-sm">Dusun Binangun, Desa Plintahan</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone w-5 text-emerald-400 mr-3"></i>
+                            <span class="text-sm">+62 812-3456-789</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope w-5 text-emerald-400 mr-3"></i>
+                            <span class="text-sm">info@pasarbudayapringsewu.id</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Footer -->
+            <div class="border-t border-gray-700 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">
+                    © 2025 Pasar Budhaya Pring Sewu. Seluruh hak cipta dilindungi undang-undang.
+                </p>
+                <div class="flex space-x-6 mt-4 md:mt-0 text-sm text-gray-400">
+                    <a href="#" class="hover:text-emerald-400 transition-colors duration-300">Kebijakan Privasi</a>
+                    <a href="#" class="hover:text-emerald-400 transition-colors duration-300">Syarat & Ketentuan</a>
+                    <a href="#" class="hover:text-emerald-400 transition-colors duration-300">Bantuan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="fixed bottom-8 right-8 z-50">
+        <a href="#beranda"
+            class="bg-gradient-to-r from-emerald-500 to-blue-500 text-white p-4 rounded-full shadow-lg hover:from-emerald-600 hover:to-blue-600 transform hover:scale-110 transition-all duration-300">
+            <i class="fas fa-arrow-up"></i>
+        </a>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const navItems = document.querySelectorAll('.nav-item');
+            const sections = document.querySelectorAll('section');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileNav = document.getElementById('mobileNav');
+            const mobileNavClose = document.getElementById('mobileNavClose');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            // Fungsi untuk mengupdate menu aktif
+            function updateActiveNav() {
+                let currentSection = '';
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+
+                    if (window.scrollY >= (sectionTop - sectionHeight / 3)) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+
+                navItems.forEach(item => {
+                    item.classList.remove('active');
+                    if (item.getAttribute('data-section') === currentSection) {
+                        item.classList.add('active');
+                    }
+                });
+            }
+
+            // Jalankan saat load dan scroll
+            window.addEventListener('scroll', updateActiveNav);
+            updateActiveNav(); // Jalankan sekali saat pertama kali load
+
+            // Tambahkan juga untuk klik manual
+            navItems.forEach(item => {
+                item.addEventListener('click', function () {
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileNav.classList.add('open');
+                mobileMenuBtn.classList.add('open');
+                document.body.style.overflow = 'hidden'; // Prevent scrolling when menu is open
+            });
+
+            mobileNavClose.addEventListener('click', () => {
+                mobileNav.classList.remove('open');
+                mobileMenuBtn.classList.remove('open');
+                document.body.style.overflow = ''; // Re-enable scrolling
+            });
+
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileNav.classList.remove('open');
+                    mobileMenuBtn.classList.remove('open');
+                    document.body.style.overflow = ''; // Re-enable scrolling
+
+                    // Update active state
+                    mobileNavLinks.forEach(nav => nav.classList.remove('active'));
+                    link.classList.add('active');
+                });
+            });
+
+            // Update active state on scroll for mobile
+            window.addEventListener('scroll', () => {
+                const sections = document.querySelectorAll('section');
+                let currentSection = '';
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+
+                    if (window.scrollY >= (sectionTop - sectionHeight / 3)) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+
+                mobileNavLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('data-section') === currentSection) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
